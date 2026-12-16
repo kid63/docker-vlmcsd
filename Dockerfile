@@ -1,10 +1,13 @@
 FROM debian:trixie-slim AS base
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && sed -i '/^URIs:/s|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
-    && rm -rf /var/lib/apt/lists/*
+COPY --from=buildpack-deps:trixie-curl \
+    /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
+RUN sed -i '/^URIs:/s|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+    
 FROM base AS builder
 
 RUN apt-get update \
