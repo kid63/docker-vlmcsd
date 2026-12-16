@@ -1,8 +1,14 @@
-FROM debian:trixie-slim AS builder
+FROM debian:trixie-slim AS base
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && sed -i '/^URIs:/s|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM base AS builder
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates \
         build-essential \
         git \
         patch \
@@ -19,7 +25,7 @@ RUN dos2unix src/kms.c \
 RUN make
 
 
-FROM debian:trixie-slim
+FROM base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
