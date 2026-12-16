@@ -4,8 +4,10 @@ COPY --from=buildpack-deps:trixie-curl \
     /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
 RUN sed -i '/^URIs:/s|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
+    && ca_bundle=/etc/ssl/certs/ca-certificates.crt \
+    && test -s "$ca_bundle" \
+    && apt-get -o Acquire::https::CAInfo="$ca_bundle" --error-on=any update \
+    && apt-get -o Acquire::https::CAInfo="$ca_bundle" install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
     
 FROM base AS builder
