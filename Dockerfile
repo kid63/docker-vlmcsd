@@ -11,7 +11,7 @@ RUN apt-get update \
 
 WORKDIR /build
 
-RUN git clone https://github.com/Wind4/vlmcsd.git .
+COPY vlmcsd/ ./
 COPY patches/kms-dangling-pointer.patch /tmp/
 RUN dos2unix src/kms.c \
     && patch -p1 < /tmp/kms-dangling-pointer.patch
