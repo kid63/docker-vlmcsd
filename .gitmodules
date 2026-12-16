@@ -1,0 +1,6 @@
+[submodule "vlmcsd-debian"]
+	path = vlmcsd/debian
+	url = https://github.com/Wind4/vlmcsd-debian.git
+[submodule "vlmcsd-docker"]
+	path = vlmcsd/docker
+	url = https://github.com/Wind4/vlmcsd-docker.git
