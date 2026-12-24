@@ -5,7 +5,7 @@
 > vlmcsd is not a one-click activation or crack tool intended to activate illegal copies of software (Windows, Office, Project, Visio)
 
 ## Info / About this docker
-Docker image based on Debian Trixie, with vlmcsd compiled from source (Wind4 GitHub).
+Docker image based on Ubuntu 26.04 LTS, with vlmcsd compiled from source (Wind4 GitHub).
 
 ## Server Usage:
 > $ docker run -d -p 1688:1688 --restart=always --name vlmcsd ghcr.io/kid63/docker-vlmcsd
